@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased overflow-y-scroll bg-tesla-100 text-tesla-900 transition-colors duration-200 selection:bg-accent selection:text-white;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .dark body {
+    @apply bg-tesla-900 text-tesla-100;
+  }
+
+  /* Stark minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-tesla-300;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white dark:bg-tesla-950 border border-tesla-200 dark:border-tesla-800 shadow-sm;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent;
+  }
+}
